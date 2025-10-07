@@ -173,6 +173,7 @@ def _decade_label(year: int | None) -> str:
 
 
 def _budget_category(amount: float) -> str:
+
     """Bucket budgets into low/medium/high tiers.
 
     Returns:
@@ -181,7 +182,16 @@ def _budget_category(amount: float) -> str:
         - "high" if budget >= $80M
         - "unknown" if budget is None or NaN
     """
-    return ""  # TODO: implement
+    if amount.isna() == True:
+        budget = 'unknown'
+    elif amount < 20000000:
+        budget = 'low'
+    elif amount <80000000:
+        budget = 'medium'
+    else:
+        budget = 'high'
+
+    return budget  # TODO: implement
 
 
 def _vote_count_bucket(votes: float) -> str:
@@ -253,7 +263,7 @@ def _log1p_nonnegative(series: pd.Series) -> pd.Series:
     return pd.Series([0])  # TODO: implement
 
 
-def clean_movie_data() -> pd.DataFrame:
+def clean_movie_data(DATA_IN) -> pd.DataFrame:
     if not DATA_IN.exists():
         raise FileNotFoundError(f"Raw dataset not found at {DATA_IN}")
 
